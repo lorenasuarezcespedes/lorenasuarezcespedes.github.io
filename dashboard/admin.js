@@ -4,7 +4,7 @@ let invites = [];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (d) => d ? new Date(d).toLocaleString('es-BO', { dateStyle: 'short', timeStyle: 'short' }) : '—';
-const link = (id) => new URL('index.html?i=' + id, location.href).href;
+const link = (id) => new URL('../invitacion/?i=' + id, location.href).href;
 
 async function login(pw) {
   await api({ action: 'login', password: pw });
