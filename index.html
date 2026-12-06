@@ -1,1 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graduación · Lorena Suárez Céspedes</title>
+    <meta name="description" content="Te invito a celebrar mi graduación. Abre tu invitación y confirma tu asistencia.">
+    <meta name="theme-color" content="#f4e4df">
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_BO">
+    <meta property="og:site_name" content="Graduación de Lorena">
+    <meta property="og:title" content="🎓 Invitación · Graduación de Lorena Suárez Céspedes">
+    <meta property="og:description" content="Te invito a celebrar mi graduación. Abre tu invitación y confirma tu asistencia 💌">
+    <meta property="og:url" content="https://lorenasuarezcespedes.github.io/">
+    <meta property="og:image" content="https://lorenasuarezcespedes.github.io/images/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://lorenasuarezcespedes.github.io/images/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lorena Suárez Céspedes con toga y birrete">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="🎓 Invitación · Graduación de Lorena Suárez Céspedes">
+    <meta name="twitter:description" content="Te invito a celebrar mi graduación. Abre tu invitación y confirma tu asistencia 💌">
+    <meta name="twitter:image" content="https://lorenasuarezcespedes.github.io/images/og-image.jpg">
+
+    <link rel="canonical" href="https://lorenasuarezcespedes.github.io/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div id="sobre" class="sobre">
+        <div class="sobre-inner">
+            <p class="sobre-para">Para</p>
+            <p class="sobre-nombre" id="sobre-nombre">ti</p>
+            <div class="envelope">
+                <div class="env-flap"></div>
+                <div class="env-body"></div>
+                <button class="seal" id="abrir" aria-label="Abrir invitación">L</button>
+            </div>
+            <p class="sobre-hint">Toca el sello para abrir</p>
+        </div>
+    </div>
+
+    <header class="hero">
+        <span class="year-bg">2026</span>
+        <div class="hero-text">
+            <p class="kicker">Te invito a celebrar mi</p>
+            <h1 class="script">Graduación</h1>
+            <div class="divider"><span></span>✦<span></span></div>
+            <h2 id="nombre-graduada"></h2>
+            <p id="carrera" class="sub"></p>
+            <p id="saludo" class="saludo hidden"></p>
+        </div>
+        <div class="arch hero-arch"><img src="images/fotos/bambu-1.jpeg" alt="Lorena"></div>
+        <a href="#detalles" class="scroll">Desliza ↓</a>
+    </header>
+
+    <section class="quote">
+        <p>“El futuro pertenece a quienes creen en la belleza de sus sueños.”</p>
+        <span>— Eleanor Roosevelt</span>
+    </section>
+
+    <section class="toga">
+        <p class="kicker dark">Class of 2026</p>
+        <img src="images/fotos/toga-graduacion.jpeg" alt="Lorena con toga y birrete">
+    </section>
+
+    <section id="detalles" class="detalles">
+        <p class="kicker dark">Guarda la fecha</p>
+        <h3 class="script">Detalles</h3>
+        <div class="countdown" id="countdown">
+            <div><b id="cd-d">0</b><span>días</span></div>
+            <div><b id="cd-h">0</b><span>horas</span></div>
+            <div><b id="cd-m">0</b><span>min</span></div>
+            <div><b id="cd-s">0</b><span>seg</span></div>
+        </div>
+        <div class="cards">
+            <div class="card"><span class="ico">📅</span><h4>Fecha</h4><p id="fecha"></p><p id="hora"></p></div>
+            <div class="card"><span class="ico">📍</span><h4>Lugar</h4><p id="lugar"></p><p id="direccion"></p><a id="mapa" target="_blank" rel="noopener" class="btn-outline">Ver mapa</a></div>
+            <div class="card"><span class="ico">👗</span><h4>Vestimenta</h4><p id="vestimenta"></p></div>
+        </div>
+    </section>
+
+    <section class="galeria">
+        <p class="kicker dark">Una historia en fotos</p>
+        <h3 class="script">Momentos</h3>
+        <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="rsvp" class="rsvp" style="background-image:url('images/fotos/lago-4.jpeg')">
+        <div class="rsvp-box">
+            <h3 class="script">Confirma tu asistencia</h3>
+            <div id="rsvp-loading"><p>Cargando invitación…</p></div>
+            <div id="rsvp-none" class="hidden"><p>Esta es una invitación personal. Usa el enlace que te enviaron para confirmar.</p></div>
+            <form id="rsvp-form" class="hidden">
+                <p class="pases" id="pases-text"></p>
+                <div class="choice">
+                    <button type="button" class="btn" data-accept="true">¡Asistiré! 🎉</button>
+                    <button type="button" class="btn btn-ghost" data-accept="false">No podré asistir</button>
+                </div>
+                <div id="rsvp-step2" class="hidden">
+                    <label id="asis-wrap">¿Cuántas personas asistirán?
+                        <select id="asistentes"></select>
+                    </label>
+                    <label>Déjale una nota de felicitación a Lorena 💌
+                        <textarea id="felicitacion" rows="4" required maxlength="2000" placeholder="Escribe tu mensaje…"></textarea>
+                    </label>
+                    <button type="submit" class="btn" id="enviar">Enviar</button>
+                </div>
+            </form>
+            <div id="rsvp-done" class="hidden"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="script">Lorena</p>
+        <p>Gracias por ser parte de este logro ✨</p>
+    </footer>
+
+    <div id="lightbox" class="lightbox hidden"><img alt=""></div>
+
+    <script src="config.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
