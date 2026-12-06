@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Panel · Invitaciones de Lorena</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../index.css">
+    <style>
+        body { background: #f3efe8; }
+        .wrap { max-width: 1100px; margin: 0 auto; padding: 30px 16px; }
+        .panel { background: #fff; border-radius: 14px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,.05); }
+        .login { max-width: 360px; margin: 15vh auto; text-align: center; }
+        .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .top h1 { font-size: 2.6rem; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .stat { background: #fff; border-radius: 14px; padding: 18px; text-align: center; }
+        .stat b { display: block; font-size: 2rem; color: var(--navy); }
+        .stat span { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+        .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+        .row label { flex: 1; min-width: 160px; margin: 0; }
+        .row .btn { white-space: nowrap; }
+        .newlink { margin-top: 14px; padding: 12px; background: var(--cream); border-radius: 10px; word-break: break-all; }
+        table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+        th, td { padding: 10px 8px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
+        th { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #888; cursor: pointer; }
+        .tag { padding: 3px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+        .Aceptada { background: #e3f4e6; color: #23753a; }
+        .Rechazada { background: #fbe4e4; color: #a33; }
+        .Pendiente { background: #f3f0e6; color: #8a7a4a; }
+        .mini { background: none; border: 1px solid #ddd; border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: .8rem; }
+        .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+        .tabs .btn { padding: 8px 18px; }
+        .notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+        .note { background: var(--cream); border-radius: 12px; padding: 18px; border-left: 3px solid var(--gold); }
+        .note p { white-space: pre-wrap; font-style: italic; }
+        .note b { display: block; margin-top: 10px; color: var(--navy); }
+        .scroll-x { overflow-x: auto; }
+        .err { color: #a33; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <form id="login" class="panel login">
+        <h1 class="script" style="font-size:2.6rem">Panel de Lorena</h1>
+        <label>Contraseña <input type="password" id="pw" required autofocus></label>
+        <button class="btn">Entrar</button>
+        <p class="err" id="login-err"></p>
+    </form>
+
+    <div id="app" class="hidden">
+        <div class="top">
+            <h1 class="script">Mis invitaciones</h1>
+            <div><button class="mini" id="refresh">↻ Actualizar</button> <button class="mini" id="logout">Salir</button></div>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <form class="panel" id="create">
+            <h3 style="margin-bottom:12px">Nueva invitación</h3>
+            <div class="row">
+                <label>Nombre del invitado / familia <input id="c-nombre" required placeholder="Ej: Familia Pérez"></label>
+                <label style="max-width:120px">Pases <input id="c-pases" type="number" min="1" value="1" required></label>
+                <button class="btn">Crear</button>
+            </div>
+            <div id="newlink" class="newlink hidden"></div>
+        </form>
+
+        <div class="tabs">
+            <button class="btn" data-tab="t-list">Invitados</button>
+            <button class="btn btn-ghost" data-tab="t-notes">Felicitaciones 💌</button>
+        </div>
+
+        <div class="panel scroll-x" id="t-list">
+            <table>
+                <thead><tr>
+                    <th>Invitado</th><th>Pases</th><th>Estado</th><th>Asisten</th>
+                    <th>Aperturas</th><th>Última apertura</th><th>Enlace</th><th></th>
+                </tr></thead>
+                <tbody id="tbody"></tbody>
+            </table>
+        </div>
+
+        <div class="panel hidden" id="t-notes"><div class="notes" id="notes"></div></div>
+    </div>
+</div>
+<script src="../config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
