@@ -91,7 +91,7 @@ function sparkles(cv) {
   if (REDUCE || !cv) return () => {};
   const ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
   let w = 0, h = 0, ps = [], visible = true, dead = false, raf = 0;
-  const mk = (y) => ({ x: Math.random() * w, y: y ?? Math.random() * h, r: Math.random() * 1.8 + .6,
+  const mk = (y) => ({ x: Math.random() * w, y: y === undefined ? Math.random() * h : y, r: Math.random() * 1.8 + .6,
     v: Math.random() * .35 + .12, s: Math.random() * 6.3, a: Math.random() * .5 + .35 });
   const size = () => {
     w = cv.offsetWidth; h = cv.offsetHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -119,6 +119,8 @@ function sparkles(cv) {
 // Animación al hacer scroll: se observa cada elemento (no secciones enteras),
 // con umbral 0, para que nada quede invisible aunque sea más alto que la pantalla.
 function revelar(els) {
+  els = [...els].filter((el) => !el.dataset.observado);
+  els.forEach((el) => (el.dataset.observado = '1'));
   if (!('IntersectionObserver' in window)) return els.forEach((el) => el.classList.add('in'));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -139,3 +141,6 @@ function onScroll() {
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
+
+// La galería se anima sola, aunque el script de la página falle o esté desactualizado en caché.
+revelar(document.querySelectorAll('#grid .reveal'));
