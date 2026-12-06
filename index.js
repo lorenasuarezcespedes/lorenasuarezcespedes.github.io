@@ -25,15 +25,21 @@ tick(); setInterval(tick, 1000);
 const grid = $('#grid'), lb = $('#lightbox');
 FOTOS.forEach((f) => {
   const img = new Image();
-  img.src = `images/fotos/${f}.jpeg`; img.loading = 'lazy'; img.alt = 'Lorena';
+  img.src = `images/fotos/${f}.jpeg`; img.alt = 'Lorena';
+  img.loading = 'lazy'; img.decoding = 'async'; img.width = 960; img.height = 1280;
   img.onclick = () => { lb.querySelector('img').src = img.src; lb.classList.remove('hidden'); };
   grid.appendChild(img);
 });
 lb.onclick = () => lb.classList.add('hidden');
 
-// Animación al hacer scroll
-const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.15 });
-document.querySelectorAll('section, .grid img, .hero-text, .hero-arch').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+// Animación al hacer scroll (las fotos de la galería no se ocultan: en móviles podían quedar invisibles)
+const revealEls = document.querySelectorAll('section, .hero-text, .hero-arch');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+  revealEls.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+}
 
 // Sobre de apertura
 document.body.classList.add('locked');

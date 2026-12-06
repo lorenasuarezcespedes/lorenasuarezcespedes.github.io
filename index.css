@@ -88,11 +88,11 @@ h3.script { font-size: clamp(3rem, 9vw, 4.2rem); line-height: 1.2; margin-bottom
 .btn-outline:hover { background: var(--gold); color: #fff; }
 
 /* ---------- Galería ---------- */
-.grid { columns: 3 240px; column-gap: 16px; max-width: 1100px; margin: 0 auto; }
-.grid img { width: 100%; margin-bottom: 16px; border-radius: 6px; cursor: zoom-in; display: block; break-inside: avoid;
-  transition: transform .5s, filter .5s; filter: saturate(.92); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+.grid img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; cursor: zoom-in; display: block;
+  background: var(--blush); transition: transform .5s, filter .5s; filter: saturate(.92); }
 .grid img:nth-child(3n+1) { border-radius: 999px 999px 6px 6px; }
-.grid img:hover { transform: translateY(-4px); filter: saturate(1.05); }
+@media (hover: hover) { .grid img:hover { transform: translateY(-4px); filter: saturate(1.05); } }
 .lightbox { position: fixed; inset: 0; background: rgba(40,28,28,.92); display: flex; align-items: center; justify-content: center; z-index: 60; cursor: zoom-out; }
 .lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 4px; }
 
@@ -124,11 +124,12 @@ footer .script { font-size: 3rem; color: var(--gold-l); }
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s, transform 1s; }
 .reveal.in { opacity: 1; transform: none; }
 
+@media (max-width: 800px), (hover: none) { .rsvp { background-attachment: scroll; } }
+@media (max-width: 520px) { .grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; padding: 50px 24px 80px; gap: 30px; }
   .hero-arch { width: min(300px, 80vw); order: -1; }
   .year-bg { font-size: 52vw; bottom: auto; top: 35%; right: -8vw; }
-  .rsvp { background-attachment: scroll; }
   .rsvp-box { padding: 44px 22px; }
   section { padding: 70px 16px; }
 }
