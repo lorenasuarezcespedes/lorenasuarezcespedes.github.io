@@ -617,3 +617,29 @@ select, textarea, input { font-size: 16px; } /* evita el zoom automático de iOS
 .sobre.lift .sobre-nombre { opacity: 0; translate: 0 -16px; }
 .sobre.unfold .fd-flap::before { opacity: 0; transition: opacity .3s; }
 .fd-left { width: 56%; }
+
+/* Compatibilidad Safari iOS: fondos sin variables CSS + color de respaldo, sin preserve-3d en el contenedor */
+.folder { transform-style: flat; }
+.fd-inside {
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0px, rgba(255,255,255,.025) 1px, transparent 1px, transparent 3px),
+              linear-gradient(160deg, #24325a, #16203b);
+  background-color: #1d2847; }
+.fd-left {
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0px, rgba(255,255,255,.03) 1px, transparent 1px, transparent 3px),
+              repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0px, rgba(0,0,0,.05) 1px, transparent 1px, transparent 4px),
+              linear-gradient(170deg, #1f2b4d, #16203b);
+  background-color: #1b2646; }
+.fd-front {
+  background: linear-gradient(90deg, rgba(255,255,255,.07), transparent 30%),
+              repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0px, rgba(255,255,255,.03) 1px, transparent 1px, transparent 3px),
+              repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0px, rgba(0,0,0,.05) 1px, transparent 1px, transparent 4px),
+              linear-gradient(170deg, #2a3966, #1a2443);
+  background-color: #22305a; }
+.fd-back { background: linear-gradient(200deg, #24325a, #16203b); background-color: #1d2847; }
+.folder .env-letter { background: linear-gradient(#fffefb, #f8f2ea); background-color: #fcf8f2; }
+.fd-face { -webkit-clip-path: polygon(24% 0, 100% 0, 100% 100%, 24% 100%, 0 50%); }
+.fd-flap::before { -webkit-clip-path: polygon(24% 0, 100% 0, 100% 100%, 24% 100%, 0 50%); }
+.fd-front::before { -webkit-clip-path: polygon(24% 0, 24.6% 0, .7% 50%, 24.6% 100%, 24% 100%, 0 50%); }
+.fd-front::after { -webkit-clip-path: polygon(24% 0, 100% 0, 100% 100%, 24% 100%, 0 50%); clip-path: polygon(24% 0, 100% 0, 100% 100%, 24% 100%, 0 50%); }
+.fd-flap { -webkit-transform-style: preserve-3d; }
+.fd-cord { -webkit-transform: translateZ(0); }
