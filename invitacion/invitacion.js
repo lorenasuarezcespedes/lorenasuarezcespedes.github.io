@@ -7,6 +7,7 @@ $('#lugar').textContent = CONFIG.lugar;
 $('#direccion').textContent = CONFIG.direccion;
 $('#mapa').href = CONFIG.mapa;
 $('#vestimenta').textContent = CONFIG.vestimenta;
+$('#mensaje').textContent = CONFIG.mensaje || '';
 const target = new Date(CONFIG.fecha);
 $('#hero-fecha').textContent = target.toLocaleDateString('es', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, ' · ');
 
@@ -41,24 +42,39 @@ document.querySelectorAll('.card.reveal').forEach((el, i) => { el.dataset.reveal
 $('#countdown').dataset.reveal = 'zoom';
 $('.toga-frame').dataset.reveal = 'zoom';
 $('.rsvp-box').dataset.reveal = 'zoom';
-document.querySelectorAll('.quote p').forEach((p) => {
+document.querySelectorAll('.carta-texto').forEach((p) => {
+  p.classList.add('reveal');
   p.dataset.reveal = 'words';
-  p.innerHTML = p.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--d:${i}">${w}</span>`).join(' ');
+  const words = p.textContent.trim().split(/\s+/);
+  p.textContent = '';
+  words.forEach((w, i) => {
+    const sp = document.createElement('span');
+    sp.className = 'w'; sp.style.setProperty('--d', (i * 0.45).toFixed(2)); sp.textContent = w;
+    p.append(sp, ' ');
+  });
 });
 revelar(document.querySelectorAll('.reveal:not(.hero .reveal)'));
 
 // Sobre de apertura
 document.body.classList.add('locked');
-$('#abrir').onclick = () => {
-  $('#sobre').classList.add('open');
-  setTimeout(() => confetti(), 700);
+let abierto = false;
+function abrirSobre() {
+  if (abierto) return;
+  abierto = true;
+  const sobre = $('#sobre');
+  if (navigator.vibrate) navigator.vibrate(25);
+  sobre.classList.add('open');                                  // se rompe el sello y se abre la solapa
+  setTimeout(() => sobre.classList.add('lift'), 650);           // la carta sale del sobre
+  setTimeout(() => { sobre.classList.add('expand'); confetti(); }, 1700); // la carta crece y llena la pantalla
   setTimeout(() => {
     stopSobreFx();
-    $('#sobre').classList.add('gone');
+    sobre.classList.add('gone');
     document.body.classList.remove('locked');
     document.querySelectorAll('.hero .reveal').forEach((el) => el.classList.add('in'));
-  }, 1500);
-};
+  }, 2500);
+}
+$('#abrir').onclick = abrirSobre;
+document.querySelector('.envelope').addEventListener('click', abrirSobre);
 
 // ---- Invitación personal ----
 const id = new URLSearchParams(location.search).get('i');
@@ -94,6 +110,7 @@ async function loadInvite() {
     s.textContent = `Querido(a) ${invite.nombre}`;
     s.classList.remove('hidden');
     $('#sobre-nombre').textContent = invite.nombre;
+    $('#carta-nombre').textContent = invite.nombre;
     const p = Number(invite.pases) || 1;
     $('#pases-text').textContent = `${invite.nombre}, esta invitación es válida para ${p} ${p === 1 ? 'persona' : 'personas'}.`;
     $('#asistentes').innerHTML = Array.from({ length: p }, (_, i) => `<option>${i + 1}</option>`).join('');

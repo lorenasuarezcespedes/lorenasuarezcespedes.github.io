@@ -44,12 +44,17 @@
             <p class="sobre-para">Una invitación especial para</p>
             <p class="sobre-nombre" id="sobre-nombre">ti</p>
             <div class="envelope">
-                <div class="env-letter"><span>2026</span></div>
+                <div class="env-letter">
+                    <span class="lt-mono">L</span>
+                    <span class="lt-title">Graduación</span>
+                    <span class="lt-year">· 2026 ·</span>
+                    <span class="lt-para">para <b id="carta-nombre">ti</b></span>
+                </div>
                 <div class="env-body"></div>
                 <div class="env-flap"></div>
                 <button class="seal" id="abrir" aria-label="Abrir invitación">L</button>
             </div>
-            <p class="sobre-hint">Toca el sello para abrir</p>
+            <p class="sobre-hint"><span class="hand" aria-hidden="true">☝</span> Toca el sello para abrir</p>
         </div>
     </div>
 
@@ -77,10 +82,13 @@
         <a href="#historia" class="scroll"><span>Desliza</span><i></i></a>
     </header>
 
-    <section id="historia" class="quote">
-        <span class="qmark" aria-hidden="true">“</span>
-        <p class="reveal">El futuro pertenece a quienes creen en la belleza de sus sueños.</p>
-        <span class="author reveal">— Eleanor Roosevelt</span>
+    <section id="historia" class="carta">
+        <p class="kicker dark reveal">Unas palabras para ti</p>
+        <div class="carta-papel reveal">
+            <span class="qmark" aria-hidden="true">“</span>
+            <p id="mensaje" class="carta-texto"></p>
+            <p class="carta-firma script">Con cariño, Lorena</p>
+        </div>
     </section>
 
     <section class="toga">
@@ -88,6 +96,7 @@
         <figure class="toga-frame reveal">
             <img src="../images/fotos/toga-graduacion.jpeg" alt="Lorena con toga y birrete" loading="lazy" decoding="async" width="1274" height="482">
         </figure>
+        <p class="toga-scroll-hint">Desliza para ver más →</p>
     </section>
 
     <section id="detalles" class="detalles">
@@ -121,6 +130,8 @@
         <p class="kicker dark reveal">Una historia en fotos</p>
         <h3 class="script reveal">Momentos</h3>
         <div class="grid" id="grid"></div>
+        <div class="gal-dots" id="gal-dots" aria-hidden="true"></div>
+        <p class="gal-hint">Desliza · toca para ampliar</p>
     </section>
 
     <section id="rsvp" class="rsvp">

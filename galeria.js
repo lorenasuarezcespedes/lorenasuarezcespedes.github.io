@@ -139,3 +139,19 @@ function onScroll() {
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
+
+// Puntos del carrusel en el celular
+(() => {
+  const dots = document.getElementById('gal-dots');
+  if (!dots) return;
+  const tiles = [...grid.children];
+  dots.innerHTML = tiles.map(() => '<i></i>').join('');
+  const marks = [...dots.children];
+  const update = () => {
+    const w = tiles[0].offsetWidth + 12;
+    const i = Math.min(tiles.length - 1, Math.round(grid.scrollLeft / w));
+    marks.forEach((m, k) => m.classList.toggle('on', k === i));
+  };
+  grid.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  update();
+})();

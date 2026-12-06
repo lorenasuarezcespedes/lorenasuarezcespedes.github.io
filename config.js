@@ -13,6 +13,8 @@ const CONFIG = {
   direccion: 'Dirección ________',
   mapa: 'https://maps.google.com/?q=Santa+Cruz+Bolivia',
   vestimenta: 'Formal',
+  // Mensaje personal de Lorena (se muestra después de la portada)
+  mensaje: 'Después de años de esfuerzo, desvelos y sueños, hoy cierro una de las etapas más importantes de mi vida. Nada de esto habría sido posible sin las personas que me acompañaron en el camino, y tú eres una de ellas. Me encantaría que celebres conmigo este logro.',
 };
 
 // Llamada al backend. text/plain evita el preflight CORS de Apps Script.
