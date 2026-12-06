@@ -33,8 +33,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="../images/fotos/bambu-1.jpeg" fetchpriority="high">
-    <link rel="stylesheet" href="../index.css">
-    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="../index.css?v=3">
+    <script>document.documentElement.classList.add('js');
+        // Red de seguridad: si algún script falla, se muestra todo sin animaciones
+        addEventListener('error', function () { document.documentElement.classList.remove('js'); });</script>
 </head>
 <body>
     <div class="progress" id="progress" aria-hidden="true"></div>
@@ -166,8 +168,8 @@
         <span class="lb-count"></span>
     </div>
 
-    <script src="../config.js"></script>
-    <script src="../galeria.js" data-base="../"></script>
-    <script src="invitacion.js"></script>
+    <script src="../config.js?v=3"></script>
+    <script src="../galeria.js?v=3" data-base="../"></script>
+    <script src="invitacion.js?v=3"></script>
 </body>
 </html>

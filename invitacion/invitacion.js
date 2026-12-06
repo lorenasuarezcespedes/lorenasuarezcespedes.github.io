@@ -45,7 +45,7 @@ document.querySelectorAll('.quote p').forEach((p) => {
   p.dataset.reveal = 'words';
   p.innerHTML = p.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--d:${i}">${w}</span>`).join(' ');
 });
-revelar(document.querySelectorAll('.reveal:not(.hero .reveal)'));
+revelar([...document.querySelectorAll('.reveal')].filter((el) => !el.closest('.hero')));
 
 // Sobre de apertura
 document.body.classList.add('locked');

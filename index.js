@@ -9,6 +9,6 @@ $('.hero h1').dataset.reveal = 'blur';
 requestAnimationFrame(() => requestAnimationFrame(() =>
   document.querySelectorAll('.hero .reveal').forEach((el) => el.classList.add('in'))));
 
-revelar(document.querySelectorAll('.reveal:not(.hero .reveal)'));
+revelar([...document.querySelectorAll('.reveal')].filter((el) => !el.closest('.hero')));
 sparkles($('#fx-hero'));
 onScroll();
