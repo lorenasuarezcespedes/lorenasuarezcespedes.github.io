@@ -12,20 +12,20 @@
     <meta property="og:locale" content="es_BO">
     <meta property="og:site_name" content="Graduación de Lorena">
     <meta property="og:title" content="🎓 Invitación · Graduación de Lorena Suárez Céspedes">
-    <meta property="og:description" content="Te invito a celebrar mi graduación. Abre tu invitación y confirma tu asistencia 💌">
+    <meta property="og:description" content="Tienes una invitación especial 💌 Toca para abrir el sobre y confirmar tu asistencia.">
     <meta property="og:url" content="https://lorenasuarezcespedes.github.io/invitacion/">
-    <meta property="og:image" content="https://lorenasuarezcespedes.github.io/images/og-image.jpg">
-    <meta property="og:image:secure_url" content="https://lorenasuarezcespedes.github.io/images/og-image.jpg">
+    <meta property="og:image" content="https://lorenasuarezcespedes.github.io/images/og-invitacion.jpg">
+    <meta property="og:image:secure_url" content="https://lorenasuarezcespedes.github.io/images/og-invitacion.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Lorena Suárez Céspedes con toga y birrete">
+    <meta property="og:image:alt" content="Sobre de invitación con sello de lacre: Graduación de Lorena">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="🎓 Invitación · Graduación de Lorena Suárez Céspedes">
-    <meta name="twitter:description" content="Te invito a celebrar mi graduación. Abre tu invitación y confirma tu asistencia 💌">
-    <meta name="twitter:image" content="https://lorenasuarezcespedes.github.io/images/og-image.jpg">
+    <meta name="twitter:description" content="Tienes una invitación especial 💌 Toca para abrir el sobre y confirmar tu asistencia.">
+    <meta name="twitter:image" content="https://lorenasuarezcespedes.github.io/images/og-invitacion.jpg">
 
     <link rel="canonical" href="https://lorenasuarezcespedes.github.io/invitacion/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
@@ -44,15 +44,45 @@
             <p class="sobre-para">Una invitación especial para</p>
             <p class="sobre-nombre" id="sobre-nombre">ti</p>
             <div class="envelope">
+                <div class="env-back"></div>
                 <div class="env-letter">
                     <span class="lt-mono">L</span>
                     <span class="lt-title">Graduación</span>
                     <span class="lt-year">· 2026 ·</span>
                     <span class="lt-para">para <b id="carta-nombre">ti</b></span>
                 </div>
-                <div class="env-body"></div>
-                <div class="env-flap"></div>
-                <button class="seal" id="abrir" aria-label="Abrir invitación">L</button>
+                <div class="env-pocket"></div>
+                <div class="env-flap"><div class="flap-face flap-front"></div><div class="flap-face flap-back"></div></div>
+                <button class="seal" id="abrir" aria-label="Abrir invitación">
+                    <span class="seal-half seal-l"><svg class="seal-svg" viewBox="0 0 100 100" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#b9737a"/><stop offset=".45" stop-color="#8a3f47"/><stop offset="1" stop-color="#4e1d24"/></radialGradient>
+                            <radialGradient id="waxIn" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9b4d55"/><stop offset="1" stop-color="#5e252c"/></radialGradient>
+                            <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e7c1"/><stop offset=".45" stop-color="#d2ae6c"/><stop offset=".7" stop-color="#f3dfad"/><stop offset="1" stop-color="#a9823f"/></linearGradient>
+                        </defs>
+                        <path d="M96.4 46.0 Q97.0 50.0 95.4 53.9 Q93.8 57.7 93.8 61.8 Q93.8 66.0 91.0 69.0 Q88.2 72.1 86.8 75.9 Q85.4 79.7 82.9 82.9 Q80.3 86.2 76.2 87.2 Q72.0 88.2 68.9 90.7 Q65.7 93.3 61.7 93.3 Q57.6 93.3 53.8 94.5 Q50.0 95.7 46.0 95.5 Q42.0 95.2 38.5 93.4 Q34.9 91.5 31.0 90.5 Q27.2 89.5 23.3 87.9 Q19.5 86.3 17.8 82.4 Q16.0 78.5 12.8 75.9 Q9.7 73.3 8.0 69.6 Q6.2 65.9 4.5 62.1 Q2.8 58.3 3.2 54.2 Q3.7 50.0 4.4 46.0 Q5.1 42.1 4.1 37.5 Q3.1 32.9 7.5 30.5 Q11.9 28.0 12.7 23.7 Q13.6 19.4 17.3 17.4 Q21.0 15.5 24.4 13.5 Q27.8 11.5 31.0 9.1 Q34.2 6.7 38.2 6.1 Q42.2 5.5 46.1 4.1 Q50.0 2.6 53.9 4.3 Q57.7 6.1 61.8 6.3 Q65.9 6.4 70.0 7.3 Q74.2 8.1 76.7 11.6 Q79.2 15.2 82.3 17.7 Q85.4 20.3 86.8 24.1 Q88.2 28.0 89.8 31.4 Q91.4 34.9 93.6 38.4 Q95.8 41.9 96.4 46.0Z" fill="url(#wax)"/>
+                        <circle cx="50" cy="50" r="33" fill="url(#waxIn)" stroke="#3f161b" stroke-opacity=".35" stroke-width="1.2"/>
+                        <circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8" transform="translate(-.8 -.8)"/>
+                        <circle cx="50" cy="50" r="28.5" fill="none" stroke="url(#foil)" stroke-width=".7" stroke-dasharray="1 2.2"/>
+                        <text x="50" y="63" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="38" fill="#3f161b" opacity=".45" transform="translate(.8 1)">L</text>
+                        <text x="50" y="63" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="38" fill="url(#foil)">L</text>
+                        <ellipse cx="36" cy="28" rx="15" ry="7" fill="#fff" opacity=".16" transform="rotate(-30 36 28)"/>
+                    </svg></span>
+                    <span class="seal-half seal-r"><svg class="seal-svg" viewBox="0 0 100 100" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="wax2" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#b9737a"/><stop offset=".45" stop-color="#8a3f47"/><stop offset="1" stop-color="#4e1d24"/></radialGradient>
+                            <radialGradient id="waxIn2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9b4d55"/><stop offset="1" stop-color="#5e252c"/></radialGradient>
+                            <linearGradient id="foil2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e7c1"/><stop offset=".45" stop-color="#d2ae6c"/><stop offset=".7" stop-color="#f3dfad"/><stop offset="1" stop-color="#a9823f"/></linearGradient>
+                        </defs>
+                        <path d="M96.4 46.0 Q97.0 50.0 95.4 53.9 Q93.8 57.7 93.8 61.8 Q93.8 66.0 91.0 69.0 Q88.2 72.1 86.8 75.9 Q85.4 79.7 82.9 82.9 Q80.3 86.2 76.2 87.2 Q72.0 88.2 68.9 90.7 Q65.7 93.3 61.7 93.3 Q57.6 93.3 53.8 94.5 Q50.0 95.7 46.0 95.5 Q42.0 95.2 38.5 93.4 Q34.9 91.5 31.0 90.5 Q27.2 89.5 23.3 87.9 Q19.5 86.3 17.8 82.4 Q16.0 78.5 12.8 75.9 Q9.7 73.3 8.0 69.6 Q6.2 65.9 4.5 62.1 Q2.8 58.3 3.2 54.2 Q3.7 50.0 4.4 46.0 Q5.1 42.1 4.1 37.5 Q3.1 32.9 7.5 30.5 Q11.9 28.0 12.7 23.7 Q13.6 19.4 17.3 17.4 Q21.0 15.5 24.4 13.5 Q27.8 11.5 31.0 9.1 Q34.2 6.7 38.2 6.1 Q42.2 5.5 46.1 4.1 Q50.0 2.6 53.9 4.3 Q57.7 6.1 61.8 6.3 Q65.9 6.4 70.0 7.3 Q74.2 8.1 76.7 11.6 Q79.2 15.2 82.3 17.7 Q85.4 20.3 86.8 24.1 Q88.2 28.0 89.8 31.4 Q91.4 34.9 93.6 38.4 Q95.8 41.9 96.4 46.0Z" fill="url(#wax2)"/>
+                        <circle cx="50" cy="50" r="33" fill="url(#waxIn2)" stroke="#3f161b" stroke-opacity=".35" stroke-width="1.2"/>
+                        <circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8" transform="translate(-.8 -.8)"/>
+                        <circle cx="50" cy="50" r="28.5" fill="none" stroke="url(#foil2)" stroke-width=".7" stroke-dasharray="1 2.2"/>
+                        <text x="50" y="63" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="38" fill="#3f161b" opacity=".45" transform="translate(.8 1)">L</text>
+                        <text x="50" y="63" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="38" fill="url(#foil2)">L</text>
+                        <ellipse cx="36" cy="28" rx="15" ry="7" fill="#fff" opacity=".16" transform="rotate(-30 36 28)"/>
+                    </svg></span>
+                </button>
             </div>
             <p class="sobre-hint"><span class="hand" aria-hidden="true">☝</span> Toca el sello para abrir</p>
         </div>

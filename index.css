@@ -467,3 +467,70 @@ select, textarea, input { font-size: 16px; } /* evita el zoom automático de iOS
 .sobre.expand .env-letter { transform: translateY(-30%) scale(5); }
 .carta-papel { margin-top: 44px; }
 .carta-firma { padding-right: 6px; }
+
+/* =========================================================
+   Sobre v3 — papel texturizado, forro con monograma, sello de lacre SVG
+   ========================================================= */
+:root {
+  --paper: #fbf6f1;
+  --paper-d: #f1e6df;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --liner: radial-gradient(circle, rgba(176,141,87,.55) 1px, transparent 1.6px) 0 0 / 12px 12px,
+           radial-gradient(circle, rgba(176,141,87,.3) 1px, transparent 1.6px) 6px 6px / 12px 12px,
+           linear-gradient(160deg, #e9c9c4, #d9a9a6);
+}
+.sobre { background: radial-gradient(ellipse at 50% 30%, #fff9f6 0%, #f6e6e1 55%, #ecd6cf 100%); }
+.sobre::before { inset: 16px; border-color: rgba(176,141,87,.4); }
+.sobre::after { content: ''; position: absolute; inset: 22px; border: 1px solid rgba(176,141,87,.18); pointer-events: none; }
+.sobre-para { font-size: 1.05rem; letter-spacing: .04em; }
+.sobre-nombre { margin-bottom: 40px; }
+
+.envelope { width: min(340px, 84vw); aspect-ratio: 1.45; perspective: 1200px; }
+.envelope::after { content: ''; position: absolute; left: 6%; right: 6%; bottom: -26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(91,63,66,.25), transparent); z-index: -1; transition: opacity .6s; }
+.env-back { position: absolute; inset: 0; border-radius: 6px; background: var(--grain), var(--liner); box-shadow: 0 30px 60px rgba(91,63,66,.2); }
+.env-letter { z-index: 1; left: 6%; right: 6%; top: 6%; bottom: 5%; background: var(--grain), linear-gradient(#fffdfb, #fbf5ef); }
+.env-pocket { position: absolute; inset: 0; z-index: 2; border-radius: 6px; transition: transform .9s var(--ease), opacity .7s var(--ease);
+  background: var(--grain),
+    linear-gradient(to top right, transparent 49.75%, rgba(176,141,87,.55) 50%, transparent 50.4%) left bottom / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent 49.75%, rgba(176,141,87,.55) 50%, transparent 50.4%) right bottom / 50% 100% no-repeat,
+    linear-gradient(175deg, var(--paper) 30%, var(--paper-d));
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 -1px 0 rgba(176,141,87,.3); }
+.env-flap { position: absolute; inset: 0 0 auto 0; height: 60%; z-index: 3; transform-origin: top center; transform-style: preserve-3d;
+  background: none; clip-path: none; filter: none; transition: transform 1s cubic-bezier(.6,.05,.3,1) .25s, z-index 0s .75s; }
+.flap-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 6px 6px 0 0; }
+.flap-front { background: linear-gradient(90deg, transparent, rgba(255,255,255,.6) 50%, transparent) 0 0 / 100% 1px no-repeat,
+  linear-gradient(#a9823f, #e6cd94 50%, #a9823f); }
+.flap-front::after { content: ''; position: absolute; inset: 0; clip-path: polygon(1.2% 0, 98.8% 0, 50% 96.5%);
+  background: var(--grain), linear-gradient(180deg, #fffaf6, #f4e9e2); }
+.flap-back { transform: rotateX(180deg); background: var(--grain), var(--liner); }
+.env-flap::before { content: ''; position: absolute; inset: 0; transform: translateZ(-1px); }
+
+/* Sello de lacre */
+.seal { width: 88px; height: 88px; padding: 0; top: 60%; background: none; box-shadow: none; animation: none; font-size: 0;
+  filter: drop-shadow(0 6px 8px rgba(62,22,27,.35)) drop-shadow(0 1px 1px rgba(62,22,27,.4)); transition: transform .4s var(--ease); }
+.seal::before { content: ''; position: absolute; inset: -10px; border-radius: 50%; border: 1px solid rgba(176,141,87,.6);
+  animation: halo 2.4s var(--ease) infinite; pointer-events: none; }
+@keyframes halo { 0% { transform: scale(.85); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+.seal:hover, .seal:focus-visible { transform: translate(-50%, -50%) scale(1.06); outline: none; }
+.seal-half { position: absolute; inset: 0; transition: transform 1s cubic-bezier(.5,0,.3,1), opacity .9s ease .15s; }
+.seal-svg { width: 100%; height: 100%; display: block; }
+.seal-l { clip-path: polygon(0 0, 53% 0, 47% 22%, 55% 41%, 46% 60%, 54% 78%, 49% 100%, 0 100%); }
+.seal-r { clip-path: polygon(53% 0, 100% 0, 100% 100%, 49% 100%, 54% 78%, 46% 60%, 55% 41%, 47% 22%); }
+
+/* Apertura: el sello se parte, la solapa gira y muestra el forro */
+.sobre.open .seal { opacity: 1; transform: translate(-50%, -50%); filter: none; }
+.sobre.open .seal::before { display: none; }
+.sobre.open .seal-l { transform: translate(-26px, 70px) rotate(-38deg); opacity: 0; }
+.sobre.open .seal-r { transform: translate(24px, 76px) rotate(32deg); opacity: 0; }
+.sobre.open .env-flap { transform: rotateX(180deg); z-index: 0; }
+.sobre.lift .env-pocket, .sobre.lift .env-back, .sobre.lift .env-flap { transform: translateY(40%); opacity: 0; transition-delay: .5s; }
+.sobre.lift .env-flap { transform: translateY(40%) rotateX(180deg); }
+.sobre.lift .envelope::after { opacity: 0; }
+
+@media (max-width: 600px) {
+  .envelope { width: min(320px, 84vw); }
+  .seal { width: 80px; height: 80px; }
+}
