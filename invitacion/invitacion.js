@@ -63,15 +63,16 @@ function abrirSobre() {
   abierto = true;
   const sobre = $('#sobre');
   if (navigator.vibrate) navigator.vibrate(25);
-  sobre.classList.add('open');                                  // se rompe el sello y se abre la solapa
-  setTimeout(() => sobre.classList.add('lift'), 1250);           // la carta sale del sobre
-  setTimeout(() => { sobre.classList.add('expand'); confetti(); }, 2350); // la carta crece y llena la pantalla
+  sobre.classList.add('open');                                  // se desata el moño
+  setTimeout(() => sobre.classList.add('unfold'), 450);         // se abre la solapa
+  setTimeout(() => sobre.classList.add('lift'), 1550);           // la carta sale del sobre
+  setTimeout(() => { sobre.classList.add('expand'); confetti(); }, 2650); // la carta crece y llena la pantalla
   setTimeout(() => {
     stopSobreFx();
     sobre.classList.add('gone');
     document.body.classList.remove('locked');
     document.querySelectorAll('.hero .reveal').forEach((el) => el.classList.add('in'));
-  }, 3150);
+  }, 3450);
 }
 $('#abrir').onclick = abrirSobre;
 document.querySelector('.envelope').addEventListener('click', abrirSobre);

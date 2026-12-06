@@ -534,3 +534,86 @@ select, textarea, input { font-size: 16px; } /* evita el zoom automático de iOS
   .envelope { width: min(320px, 84vw); }
   .seal { width: 80px; height: 80px; }
 }
+
+/* =========================================================
+   Entrada v4 — carpeta azul marino con cordón y sticker de birrete
+   ========================================================= */
+:root {
+  --navy-1: #1f2b4d;
+  --navy-2: #16203b;
+  --navy-in: #24325a;
+  --linen: repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+           repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 1px, transparent 1px 4px);
+}
+.folder { width: min(360px, 88vw); aspect-ratio: 1.9; perspective: 1400px; transform-style: preserve-3d; }
+.folder::after { bottom: -22px; height: 22px; background: radial-gradient(closest-side, rgba(22,32,59,.35), transparent); }
+.fd-inside, .fd-left, .fd-face { position: absolute; border-radius: 4px; }
+.fd-inside { inset: 0; background: var(--linen), linear-gradient(160deg, var(--navy-in), var(--navy-2));
+  box-shadow: 0 28px 50px rgba(22,32,59,.35), inset 0 0 0 1px rgba(255,255,255,.04); }
+/* tarjeta dentro de la carpeta */
+.folder .env-letter { z-index: 1; left: 5%; right: 5%; top: 9%; bottom: 9%; padding-top: 4%; border-radius: 2px;
+  background: var(--grain), linear-gradient(#fffefb, #f8f2ea); border: 0; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.folder .lt-mono { width: 28px; height: 28px; font-size: 1.1rem !important; }
+.folder .lt-title { font-size: 1.45rem !important; color: var(--navy-1) !important; }
+.folder .lt-para { margin-top: 2px; }
+.folder .lt-para b { color: var(--navy-1); }
+/* panel izquierdo fijo y solapa derecha con punta */
+.fd-left { z-index: 2; left: 0; top: 0; bottom: 0; width: 46%; border-radius: 4px 0 0 4px;
+  background: var(--grain), var(--linen), linear-gradient(170deg, var(--navy-1), var(--navy-2));
+  box-shadow: 3px 0 8px rgba(0,0,0,.25); transition: transform .9s var(--ease), opacity .7s; }
+.fd-flap { position: absolute; z-index: 3; top: 0; bottom: 0; right: 0; width: 62%; transform-origin: right center;
+  transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(.6,.05,.25,1), opacity .5s ease .9s; }
+.fd-face { inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 0 4px 4px 0;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 16% 100%, 0 50%); }
+.fd-front { background: linear-gradient(90deg, rgba(0,0,0,.35), transparent 22%), var(--grain), var(--linen), linear-gradient(170deg, #26345e, var(--navy-2)); }
+.fd-front::after { content: ''; position: absolute; inset: 0; clip-path: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.08) 50%, transparent 60%); }
+.fd-back { transform: rotateY(180deg); background: var(--linen), linear-gradient(200deg, var(--navy-in), var(--navy-2)); }
+/* sticker de birrete en la punta de la solapa */
+.sticker { position: absolute; z-index: 2; left: 16%; top: 50%; width: 74px; height: 74px; transform: translate(-50%, -50%) translateZ(1px);
+  border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); transition: transform .4s var(--ease); }
+.sticker svg { width: 100%; height: 100%; display: block; }
+.sticker::before { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid rgba(228,207,164,.75);
+  animation: halo 2.4s var(--ease) infinite; pointer-events: none; }
+.sticker:hover, .sticker:focus-visible { transform: translate(-50%, -50%) translateZ(1px) rotate(-6deg) scale(1.05); outline: none; }
+/* cordón con moño */
+.fd-cord { position: absolute; z-index: 4; left: 30%; top: -14px; bottom: -8px; width: 80px; translate: -50% 0; pointer-events: none; }
+.cord-v { position: absolute; left: 50%; top: 14px; bottom: 0; width: 2px; translate: -50% 0; border-radius: 2px;
+  background: linear-gradient(90deg, #a9823f, #f3e2b6, #a9823f); box-shadow: 0 1px 2px rgba(0,0,0,.4);
+  transform-origin: bottom; transition: transform .6s var(--ease) .15s, opacity .5s .3s; }
+.cord-bow { position: absolute; left: 0; top: 0; width: 80px; height: 40px; overflow: visible; fill: none; stroke: #e6cf9a; stroke-width: 2.2;
+  stroke-linecap: round; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); transform-origin: 50% 50%;
+  transition: transform .6s var(--ease), opacity .45s; }
+.cord-bow circle { fill: #e6cf9a; stroke: none; }
+/* quitar estilos del sobre anterior que no aplican */
+.folder .env-back, .folder .env-pocket, .folder .env-flap { display: none; }
+
+/* Apertura: 1) se desata el moño  2) se abre la solapa  3) sale la tarjeta  4) llena la pantalla */
+.sobre.open .folder { animation: none; }
+.sobre.open .cord-bow { transform: scale(.2) rotate(140deg); opacity: 0; }
+.sobre.open .cord-v { transform: scaleY(0); opacity: 0; }
+.sobre.open .sticker::before { display: none; }
+.sobre.open .sobre-hint { opacity: 0; }
+.sobre.open:not(.lift) .folder .env-letter { transform: none; }
+.sobre.unfold .fd-flap { transform: rotateY(165deg); opacity: 0; }
+.sobre.lift .folder .env-letter { z-index: 5; transform: translateY(-58%) scale(1.08); box-shadow: 0 24px 44px rgba(22,32,59,.35); }
+.sobre.lift .fd-inside, .sobre.lift .fd-left { transform: translateY(45%); opacity: 0; transition: transform .9s var(--ease) .45s, opacity .7s .45s; }
+.sobre.lift .folder::after { opacity: 0; }
+.sobre.expand .folder .env-letter { transform: translateY(-30%) scale(5); }
+
+@media (max-width: 600px) {
+  .folder { width: 88vw; }
+  .sticker { width: 66px; height: 66px; }
+  .folder .lt-title { font-size: 1.3rem !important; }
+}
+.fd-face { clip-path: polygon(24% 0, 100% 0, 100% 100%, 24% 100%, 0 50%); }
+.fd-flap::before { content: ''; position: absolute; inset: 0; translate: -4px 2px; filter: blur(3px); background: rgba(5,10,25,.55);
+  clip-path: polygon(24% 0, 100% 0, 100% 100%, 24% 100%, 0 50%); }
+.fd-front { background: linear-gradient(90deg, rgba(255,255,255,.07), transparent 30%), var(--grain), var(--linen), linear-gradient(170deg, #2a3966, #1a2443); }
+.fd-front::before { content: ''; position: absolute; inset: 0; clip-path: polygon(24% 0, 24.6% 0, .7% 50%, 24.6% 100%, 24% 100%, 0 50%);
+  background: rgba(228,207,164,.55); }
+.sticker { left: 13%; }
+.sobre.lift .sobre-nombre { opacity: 0; translate: 0 -16px; }
+.sobre.unfold .fd-flap::before { opacity: 0; transition: opacity .3s; }
+.fd-left { width: 56%; }
