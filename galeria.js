@@ -1,7 +1,7 @@
 // Compartido por la portada (/) y la invitación (/invitacion/):
 // galería, lightbox, carga con shimmer, partículas, animación al hacer scroll,
 // barra de progreso y parallax del hero.
-// La ruta base de las imágenes viene en <script data-base="../">.
+// Ruta base opcional de las imágenes: <script data-base="...">.
 const BASE = (document.currentScript && document.currentScript.dataset.base) || '';
 const $ = (s) => document.querySelector(s);
 const FOTOS = ['bambu-2', 'sendero-1', 'lago-1', 'arbol-1', 'bambu-3', 'sendero-2',

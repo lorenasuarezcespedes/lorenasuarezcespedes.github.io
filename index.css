@@ -643,3 +643,19 @@ select, textarea, input { font-size: 16px; } /* evita el zoom automático de iOS
 .fd-front::after { -webkit-clip-path: polygon(24% 0, 100% 0, 100% 100%, 24% 100%, 0 50%); clip-path: polygon(24% 0, 100% 0, 100% 100%, 24% 100%, 0 50%); }
 .fd-flap { -webkit-transform-style: preserve-3d; }
 .fd-cord { -webkit-transform: translateZ(0); }
+
+/* ---------- Confirmación por WhatsApp ---------- */
+.btn-wa { display: flex; align-items: center; justify-content: center; gap: 10px; background: #1f8f4e; border-color: #1f8f4e; }
+.btn-wa svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.btn-wa:hover { background: #18773f; border-color: #18773f; }
+#rsvp-done { padding: 10px 0; }
+#rsvp-done a { color: var(--gold-d); }
+
+/* ---------- Regalo (QR) ---------- */
+.regalo { background: var(--blush); }
+.regalo-texto { max-width: 440px; margin: 0 auto 26px; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--mauve); line-height: 1.5; }
+.qr-card { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 22px 26px; background: #fff;
+  border-radius: 18px; box-shadow: 0 20px 44px rgba(91,63,66,.12); position: relative; }
+.qr-card::after { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(176,141,87,.35); border-radius: 12px; pointer-events: none; }
+.qr-card img { width: min(240px, 64vw); height: auto; display: block; image-rendering: pixelated; }
+@media (max-width: 600px) { .regalo-texto { font-size: 1.15rem; padding: 0 6px; } }

@@ -3,23 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lorena Suárez Céspedes · Class of 2026</title>
-    <!-- Los enlaces de invitación antiguos (/?i=ID) siguen funcionando: se envían a la invitación -->
-    <script>if (/[?&]i=/.test(location.search)) location.replace('invitacion/' + location.search);</script>
-    <meta name="description" content="Lorena Suárez Céspedes · Graduación 2026. Una historia en fotos.">
+    <title>Graduación · Lorena Suárez Céspedes</title>
+    <meta name="description" content="Te invito a celebrar mi graduación. Abre tu invitación y confirma tu asistencia.">
     <meta name="theme-color" content="#f4e4df">
 
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_BO">
     <meta property="og:site_name" content="Graduación de Lorena">
-    <meta property="og:title" content="🎓 Lorena Suárez Céspedes · Class of 2026">
-    <meta property="og:description" content="Una historia en fotos de mi graduación 💛">
+    <meta property="og:title" content="🎓 Invitación · Graduación de Lorena Suárez Céspedes">
+    <meta property="og:description" content="Tienes una invitación especial 💌 Toca para abrir el sobre y confirmar tu asistencia.">
     <meta property="og:url" content="https://lorenasuarezcespedes.github.io/">
-    <meta property="og:image" content="https://lorenasuarezcespedes.github.io/images/og-image.jpg">
+    <meta property="og:image" content="https://lorenasuarezcespedes.github.io/images/og-invitacion.jpg">
+    <meta property="og:image:secure_url" content="https://lorenasuarezcespedes.github.io/images/og-invitacion.jpg">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Lorena Suárez Céspedes con toga y birrete">
+    <meta property="og:image:alt" content="Carpeta azul con cordón dorado y sticker de birrete: Graduación de Lorena">
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="🎓 Invitación · Graduación de Lorena Suárez Céspedes">
+    <meta name="twitter:description" content="Tienes una invitación especial 💌 Toca para abrir el sobre y confirmar tu asistencia.">
+    <meta name="twitter:image" content="https://lorenasuarezcespedes.github.io/images/og-invitacion.jpg">
 
     <link rel="canonical" href="https://lorenasuarezcespedes.github.io/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
@@ -27,11 +33,55 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="images/fotos/bambu-1.jpeg" fetchpriority="high">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index.css?v=202612070018">
     <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="portada">
+<body>
     <div class="progress" id="progress" aria-hidden="true"></div>
+    <div id="sobre" class="sobre">
+        <canvas class="fx" id="fx-sobre" aria-hidden="true"></canvas>
+        <div class="sobre-inner">
+            <p class="sobre-para">Una invitación especial para</p>
+            <p class="sobre-nombre" id="sobre-nombre">ti</p>
+            <div class="envelope folder">
+                <div class="fd-inside"></div>
+                <div class="env-letter">
+                    <span class="lt-mono">L</span>
+                    <span class="lt-title">Graduación</span>
+                    <span class="lt-year">· 2026 ·</span>
+                    <span class="lt-para">para <b id="carta-nombre">ti</b></span>
+                </div>
+                <div class="fd-left"></div>
+                <div class="fd-flap">
+                    <div class="fd-face fd-front"></div>
+                    <div class="fd-face fd-back"></div>
+                    <button class="sticker" id="abrir" aria-label="Abrir invitación">
+                        <svg viewBox="0 0 100 100" aria-hidden="true">
+                            <defs><linearGradient id="stg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e2b6"/><stop offset=".5" stop-color="#c9a461"/><stop offset="1" stop-color="#9c7740"/></linearGradient></defs>
+                            <circle cx="50" cy="50" r="48" fill="#fffdf8"/>
+                            <circle cx="50" cy="50" r="44" fill="none" stroke="url(#stg)" stroke-width="1.6"/>
+                            <circle cx="50" cy="50" r="40.5" fill="none" stroke="url(#stg)" stroke-width=".6" stroke-dasharray="1.2 2.2"/>
+                            <g transform="translate(0 -2)">
+                                <rect x="27" y="62" width="44" height="9" rx="4.5" fill="#f4ecdf" stroke="#c9a461" stroke-width=".8" transform="rotate(-12 49 66)"/>
+                                <rect x="45" y="60" width="5" height="12" fill="#8e3b45" transform="rotate(-12 49 66)"/>
+                                <path d="M34 47v9c0 4 7 7 16 7s16-3 16-7v-9" fill="#1d2742"/>
+                                <path d="M50 30 20 42l30 12 30-12z" fill="#2a3760"/>
+                                <path d="M50 30 20 42l30 12 30-12z" fill="none" stroke="#11182d" stroke-width=".8"/>
+                                <circle cx="50" cy="42" r="1.8" fill="url(#stg)"/>
+                                <path d="M50 42 72 47v13" fill="none" stroke="url(#stg)" stroke-width="1.3"/>
+                                <path d="M70 60h4l1 7h-6z" fill="url(#stg)"/>
+                            </g>
+                        </svg>
+                    </button>
+                </div>
+                <div class="fd-cord" aria-hidden="true">
+                    <span class="cord-v"></span>
+                    <svg class="cord-bow" viewBox="0 0 80 40"><path d="M40 20c-8-14-30-16-30-6s22 8 30 6zM40 20c8-14 30-16 30-6s-22 8-30 6z"/><path d="M40 20c-6 6-12 14-16 19M40 20c6 6 10 13 13 19"/><circle cx="40" cy="20" r="3"/></svg>
+                </div>
+            </div>
+            <p class="sobre-hint"><span class="hand" aria-hidden="true">☝</span> Toca la invitación para abrir</p>
+        </div>
+    </div>
 
     <header class="hero">
         <div class="blob b1" aria-hidden="true"></div>
@@ -45,29 +95,114 @@
             <div class="hero-mini"><img src="images/fotos/min/toga-retrato.jpeg" alt="Lorena con toga" decoding="async"></div>
         </div>
         <div class="hero-text">
-            <p class="kicker">Class of 2026</p>
-            <h1 class="script">Lorena</h1>
+            <p class="kicker">Te invito a celebrar mi</p>
+            <h1 class="script">Graduación</h1>
             <div class="divider"><span></span><i>✦</i><span></span></div>
-            <h2>Suárez Céspedes</h2>
-            <p class="saludo">Una historia en fotos</p>
-            <div class="hero-actions">
-                <a href="dashboard/" class="btn">Ir al dashboard</a>
-            </div>
+            <h2 id="nombre-graduada"></h2>
+            <p id="carrera" class="sub"></p>
+            <p id="saludo" class="saludo hidden"></p>
+            <p class="hero-date" id="hero-fecha"></p>
         </div>
         <span class="year-bg" aria-hidden="true">2026</span>
-        <a href="#fotos" class="scroll"><span>Desliza</span><i></i></a>
+        <a href="#historia" class="scroll"><span>Desliza</span><i></i></a>
     </header>
 
-    <section id="fotos" class="galeria">
-        <p class="kicker dark reveal">Una historia en fotos</p>
-        <h3 class="script reveal" data-reveal="blur">Momentos</h3>
-        <div class="grid" id="grid"></div>
+    <section id="historia" class="carta">
+        <p class="kicker dark reveal">Unas palabras para ti</p>
+        <div class="carta-papel reveal">
+            <span class="qmark" aria-hidden="true">“</span>
+            <p id="mensaje" class="carta-texto"></p>
+            <p class="carta-firma script">Con cariño, Lorena</p>
+        </div>
     </section>
+
+    <section class="toga">
+        <p class="kicker dark reveal">Class of 2026</p>
+        <figure class="toga-frame reveal">
+            <img src="images/fotos/toga-graduacion.jpeg" alt="Lorena con toga y birrete" loading="lazy" decoding="async" width="1274" height="482">
+        </figure>
+        <p class="toga-scroll-hint">Desliza para ver más →</p>
+    </section>
+
+    <section id="detalles" class="detalles">
+        <p class="kicker dark reveal">Guarda la fecha</p>
+        <h3 class="script reveal">Detalles</h3>
+        <div class="countdown reveal" id="countdown">
+            <div><b id="cd-d">0</b><span>días</span></div>
+            <div><b id="cd-h">0</b><span>horas</span></div>
+            <div><b id="cd-m">0</b><span>minutos</span></div>
+            <div><b id="cd-s">0</b><span>segundos</span></div>
+        </div>
+        <div class="cards">
+            <article class="card reveal">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="3"/><path d="M7 19h34M16 6v8M32 6v8"/><circle cx="24" cy="30" r="2.5"/></svg>
+                <h4>Fecha</h4><p id="fecha"></p><p id="hora"></p>
+                <a id="calendario" target="_blank" rel="noopener" class="btn-outline">Agendar</a>
+            </article>
+            <article class="card reveal">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43s-13-12.5-13-23a13 13 0 0 1 26 0c0 10.5-13 23-13 23z"/><circle cx="24" cy="20" r="5"/></svg>
+                <h4>Lugar</h4><p id="lugar"></p><p id="direccion" class="muted"></p>
+                <a id="mapa" target="_blank" rel="noopener" class="btn-outline">Ver mapa</a>
+            </article>
+            <article class="card reveal">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6l-3 9 5 4-8 23h24l-8-23 5-4-3-9"/><path d="M18 6c2 3 10 3 12 0"/></svg>
+                <h4>Vestimenta</h4><p id="vestimenta"></p>
+            </article>
+        </div>
+    </section>
+
+    <section class="galeria">
+        <p class="kicker dark reveal">Una historia en fotos</p>
+        <h3 class="script reveal">Momentos</h3>
+        <div class="grid" id="grid"></div>
+        <div class="gal-dots" id="gal-dots" aria-hidden="true"></div>
+        <p class="gal-hint">Desliza · toca para ampliar</p>
+    </section>
+
+    <section id="rsvp" class="rsvp">
+        <img class="rsvp-bg" src="images/fotos/min/lago-4.jpeg" alt="" loading="lazy" decoding="async">
+        <div class="rsvp-box reveal">
+            <p class="kicker dark">R.S.V.P.</p>
+            <h3 class="script">Confirma tu asistencia</h3>
+            <p class="pases">Me encantaría contar contigo. Confírmame por WhatsApp 💌</p>
+            <form id="rsvp-form">
+                <label>Tu nombre
+                    <input id="r-nombre" required autocomplete="name" placeholder="Ej: Familia Pérez">
+                </label>
+                <label>¿Cuántas personas asistirán?
+                    <select id="r-cant"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+                </label>
+                <label>Un mensaje para Lorena <span class="muted">(opcional)</span>
+                    <textarea id="r-msg" rows="3" maxlength="600" placeholder="Escribe tu felicitación…"></textarea>
+                </label>
+                <button type="submit" class="btn btn-block btn-wa">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+                    Confirmar por WhatsApp
+                </button>
+            </form>
+            <div id="rsvp-done" class="hidden">
+                <p class="done-title">¡Gracias! Te espero 💛</p>
+                <p class="muted">Si WhatsApp no se abrió, <a id="wa-retry" href="#">toca aquí</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="regalo" class="regalo">
+        <p class="kicker dark reveal">Un detalle</p>
+        <h3 class="script reveal">Regalo</h3>
+        <p class="regalo-texto reveal">Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, puedes hacerlo con este código QR.</p>
+        <figure class="qr-card reveal">
+            <img src="images/qr-regalo.png" alt="Código QR para regalo" width="370" height="370" loading="lazy">
+            <a class="btn-outline" href="images/qr-regalo.png" download="QR-regalo-Lorena.png">Descargar QR</a>
+        </figure>
+    </section>
+
+    <a href="#rsvp" class="fab" id="fab">Confirmar asistencia</a>
 
     <footer>
         <p class="script">Lorena</p>
         <div class="divider light"><span></span><i>✦</i><span></span></div>
-        <p>Class of 2026</p>
+        <p>Gracias por ser parte de este logro</p>
     </footer>
 
     <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Foto ampliada">
@@ -78,7 +213,8 @@
         <span class="lb-count"></span>
     </div>
 
-    <script src="galeria.js"></script>
-    <script src="index.js"></script>
+    <script src="config.js?v=202612070018"></script>
+    <script src="galeria.js?v=202612070018" ></script>
+    <script src="index.js?v=202612070018"></script>
 </body>
 </html>
