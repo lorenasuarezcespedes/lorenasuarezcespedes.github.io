@@ -1,8 +1,5 @@
 // ⚙️ Configuración — edita estos datos
 const CONFIG = {
-  // WhatsApp de Lorena para confirmar: código de país + número, sin + ni espacios (ej: 59170000000)
-  whatsapp: '',
-
   graduada: 'Lorena Suárez Céspedes',
   // Graduación de colegio
   promocion: 'Bachiller · Promoción 2026',

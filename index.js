@@ -41,7 +41,6 @@ document.querySelectorAll('h3.script.reveal').forEach((el) => (el.dataset.reveal
 document.querySelectorAll('.card.reveal').forEach((el, i) => { el.dataset.reveal = 'zoom'; el.style.setProperty('--d', i * 1.5); });
 $('#countdown').dataset.reveal = 'zoom';
 $('.toga-frame').dataset.reveal = 'zoom';
-$('.rsvp-box').dataset.reveal = 'zoom';
 document.querySelectorAll('.carta-texto').forEach((p) => {
   p.classList.add('reveal');
   p.dataset.reveal = 'words';
@@ -77,26 +76,7 @@ function abrirSobre() {
 $('#abrir').onclick = abrirSobre;
 document.querySelector('.envelope').addEventListener('click', abrirSobre);
 
-// ---- Confirmación por WhatsApp ----
 if (!CONFIG.direccion) $('#direccion').remove();
-let waUrl = '';
-$('#rsvp-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const nombre = $('#r-nombre').value.trim();
-  const cant = Number($('#r-cant').value);
-  const msg = $('#r-msg').value.trim();
-  let txt = `¡Hola Lorena! 🎓 Soy ${nombre} y confirmo mi asistencia a tu graduación `
-    + `el ${CONFIG.fechaTexto} a las ${CONFIG.hora} en ${CONFIG.lugar}. `
-    + `Asistiremos ${cant} ${cant === 1 ? 'persona' : 'personas'}.`;
-  if (msg) txt += `\n\n💌 ${msg}`;
-  waUrl = `https://wa.me/${CONFIG.whatsapp || ''}?text=${encodeURIComponent(txt)}`;
-  window.open(waUrl, '_blank');
-  $('#rsvp-form').classList.add('hidden');
-  $('#rsvp-done').classList.remove('hidden');
-  fabOn = false; $('#fab').classList.remove('show');
-  confetti();
-});
-$('#wa-retry').addEventListener('click', (e) => { e.preventDefault(); if (waUrl) window.open(waUrl, '_blank'); });
 
 // ---- Efectos ----
 const stopSobreFx = sparkles($('#fx-sobre'));
@@ -109,7 +89,7 @@ function confetti(n = 150) {
   const w = innerWidth, h = innerHeight;
   cv.className = 'confetti'; cv.width = w * dpr; cv.height = h * dpr; ctx.scale(dpr, dpr);
   document.body.appendChild(cv);
-  const cols = ['#b08d57', '#e4cfa4', '#b77c77', '#f4e4df', '#8e5558', '#ffffff'];
+  const cols = ['#b08d57', '#e4cfa4', '#a0855f', '#f1e8db', '#8c6a3c', '#ffffff'];
   const ps = Array.from({ length: n }, () => ({ x: w / 2 + (Math.random() - .5) * 120, y: h * .55,
     vx: (Math.random() - .5) * 16, vy: -Math.random() * 17 - 6, r: Math.random() * 6.3, vr: (Math.random() - .5) * .3,
     s: Math.random() * 7 + 5, c: cols[Math.random() * cols.length | 0] }));
@@ -128,11 +108,6 @@ function confetti(n = 150) {
   })(t0);
 }
 
-// Botón flotante "Confirmar asistencia"
-const fab = $('#fab');
-let fabOn = true, rsvpVisible = false;
-alScroll.push((y) => fab.classList.toggle('show', fabOn && y > innerHeight * .8 && !rsvpVisible));
-if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { rsvpVisible = e.isIntersecting; onScroll(); }).observe($('#rsvp'));
 onScroll();
 
 // Inclinación 3D de las tarjetas (solo con mouse)
